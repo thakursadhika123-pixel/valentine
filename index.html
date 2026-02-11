@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e63946;
+    --blush: #ffb4a2;
+    --cream: #fff1e6;
+    --deep-rose: #a4133c;
+    --gold: #d4a373;
+    --soft-pink: #ffccd5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 30% 50%, #ffccd5 0%, #ffb4a2 40%, #e8a598 100%);
+  }
+
+  /* Floating hearts background */
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .floating-heart {
+    position: absolute;
+    bottom: -60px;
+    font-size: 24px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+
+  /* Main card */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 32px;
+    padding: 56px 48px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    box-shadow:
+      0 8px 32px rgba(166, 19, 60, 0.15),
+      0 2px 8px rgba(166, 19, 60, 0.08),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+    animation: cardEntry 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+
+  @keyframes cardEntry {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .envelope-icon {
+    font-size: 64px;
+    margin-bottom: 8px;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(230, 57, 70, 0.3));
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--deep-rose);
+    margin-bottom: 12px;
+    line-height: 1.2;
+    animation: fadeIn 1s 0.3s both;
+  }
+
+  .card h1 em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+    color: #6b3a3a;
+    margin-bottom: 36px;
+    line-height: 1.6;
+    animation: fadeIn 1s 0.5s both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    animation: fadeIn 1s 0.7s both;
+    min-height: 60px;
+  }
+
+  .btn {
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    letter-spacing: 0.5px;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: white;
+    box-shadow: 0 4px 20px rgba(230, 57, 70, 0.4);
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(230, 57, 70, 0.55);
+  }
+
+  .btn-no {
+    background: rgba(255, 255, 255, 0.5);
+    color: #8b5c5c;
+    border: 2px solid rgba(164, 19, 60, 0.2);
+    position: relative;
+    transition: all 0.15s ease;
+  }
+
+  .btn-no:hover {
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  /* YES screen */
+  .yes-screen {
+    display: none;
+    animation: yesReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .yes-screen.active {
+    display: block;
+  }
+
+  @keyframes yesReveal {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .yes-screen .big-heart {
+    font-size: 96px;
+    display: inline-block;
+    animation: heartBeat 0.8s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+  }
+
+  .yes-screen h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    color: var(--deep-rose);
+    margin: 12px 0;
+  }
+
+  .yes-screen p {
+    color: #6b3a3a;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  /* Confetti burst */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    z-index: 100;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  /* Sparkle overlay on yes */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99;
+    font-size: 20px;
+    animation: sparklePop 0.8s ease-out forwards;
+  }
+
+  @keyframes sparklePop {
+    0% { opacity: 1; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+    100% { opacity: 0; transform: scale(0) rotate(360deg); }
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .card { padding: 40px 28px; }
+    .card h1 { font-size: 1.8rem; }
+    .btn { padding: 12px 28px; font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="card" id="mainCard">
+  <!-- Question Screen -->
+  <div id="questionScreen">
+    <div class="envelope-icon">💌</div>
+    <h1>Parul, Will You Be<br>My <em>Valentine</em>?</h1>
+    <div class="buttons">
+      <button class="btn btn-yes" onclick="sayYes()">Yes! 💕</button>
+      <button class="btn btn-no" id="noBtn" onmouseover="runAway()" onclick="runAway()">No</button>
+    </div>
+  </div>
+
+  <!-- Yes Screen -->
+  <div class="yes-screen" id="yesScreen">
+    <div class="big-heart">❤️</div>
+    <h1>Yay! 🥰</h1>
+    <p>Best decision ever! 💕</p>
+    <img src="https://media1.tenor.com/m/4n4cErvEq_sAAAAd/yapapa-cat.gif" alt="" style="width: 280px; border-radius: 16px; margin-top: 16px; box-shadow: 0 4px 16px rgba(166,19,60,0.15);">
+  </div>
+</div>
+
+<script>
+  // Floating hearts background
+  const heartsBg = document.getElementById('heartsBg');
+  const heartEmojis = ['💕', '❤️', '💗', '💖', '🩷', '💘', '🌹', '✨'];
+
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'floating-heart';
+    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+    heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+    heart.style.animationDelay = (Math.random() * 10) + 's';
+    heartsBg.appendChild(heart);
+  }
+
+  // "No" button runs away
+  const noBtn = document.getElementById('noBtn');
+  let noAttempts = 0;
+  const noTexts = ['No', 'Are you sure?', 'Really?? 🥺', 'Think again!', 'Please? 🥹', 'Pretty please?', '😭😭😭'];
+
+  function runAway() {
+    noAttempts++;
+    const card = document.getElementById('mainCard');
+    const cardRect = card.getBoundingClientRect();
+
+    // Random position within the card area
+    const maxX = cardRect.width - noBtn.offsetWidth - 40;
+    const maxY = 80;
+
+    const randX = Math.random() * maxX - maxX / 2;
+    const randY = Math.random() * maxY - maxY / 2;
+
+    noBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+
+    if (noAttempts < noTexts.length) {
+      noBtn.textContent = noTexts[noAttempts];
+    }
+
+    // Make Yes button grow each time
+    const yesBtn = document.querySelector('.btn-yes');
+    const scale = 1 + noAttempts * 0.08;
+    yesBtn.style.transform = `scale(${scale})`;
+  }
+
+  // Say Yes!
+  function sayYes() {
+    document.getElementById('questionScreen').style.display = 'none';
+    const yesScreen = document.getElementById('yesScreen');
+    yesScreen.classList.add('active');
+
+    launchConfetti();
+
+    // Keep launching sparkles
+    let count = 0;
+    const interval = setInterval(() => {
+      createSparkle();
+      count++;
+      if (count > 30) clearInterval(interval);
+    }, 150);
+  }
+
+  function launchConfetti() {
+    const colors = ['#e63946', '#ffb4a2', '#d4a373', '#ff758f', '#ff4d6d', '#c9184a', '#ffccd5', '#ff85a1'];
+    for (let i = 0; i < 80; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.top = -10 + 'px';
+      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (6 + Math.random() * 8) + 'px';
+      piece.style.height = (6 + Math.random() * 8) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+      piece.style.animationDelay = Math.random() * 1.5 + 's';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 5000);
+    }
+  }
+
+  function createSparkle() {
+    const sparkle = document.createElement('span');
+    sparkle.className = 'sparkle';
+    sparkle.textContent = ['✨', '💖', '💕', '⭐', '🌟'][Math.floor(Math.random() * 5)];
+    sparkle.style.left = (10 + Math.random() * 80) + 'vw';
+    sparkle.style.top = (10 + Math.random() * 80) + 'vh';
+    sparkle.style.fontSize = (16 + Math.random() * 24) + 'px';
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 800);
+  }
+</script>
+
+</body>
+</html>
